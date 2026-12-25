@@ -1,8 +1,16 @@
 import pg from "pg";
 
 export function createDatabase(connectionString) {
+  const databaseUrl = new URL(connectionString);
+  // `sslmode=require` means encrypted transport without CA verification in libpq.
+  // pg-connection-string v2 otherwise treats it as verify-full, which rejects
+  // managed Postgres services that use a self-signed CA chain.
+  if (databaseUrl.searchParams.get("sslmode")?.toLowerCase() === "require") {
+    databaseUrl.searchParams.set("uselibpqcompat", "true");
+  }
+
   const pool = new pg.Pool({
-    connectionString,
+    connectionString: databaseUrl.toString(),
     max: 10,
     connectionTimeoutMillis: 5000,
     options: "-c timezone=UTC -c statement_timeout=15000 -c idle_in_transaction_session_timeout=20000",
