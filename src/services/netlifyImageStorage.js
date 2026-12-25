@@ -17,9 +17,11 @@ export function createNetlifyImageStorage(config) {
         await images().getMetadata("health-check", { consistency: "strong" });
         return true;
       } catch (error) {
-        console.error("Netlify image storage check failed", error.name || "Error", error.code || "");
-        return false;
+        const reason = error.name || "BlobStorageError";
+        console.error("Netlify image storage check failed", reason, error.code || "");
+        return { ok: false, reason };
       }
+      return { ok: true };
     },
 
     async write(id, bytes, format) {
