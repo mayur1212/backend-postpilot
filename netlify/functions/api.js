@@ -20,7 +20,9 @@ const config = loadConfig({
 const db = createDatabase(databaseUrl());
 const app = createApp({ db, config, storage: createNetlifyImageStorage(config), imageJobs: createNetlifyImageJobs(config) });
 
-const handleRequest = serverless(app);
+// Preserve image bytes through the Lambda response envelope. Without this,
+// serverless-http decodes JPEG/PNG as UTF-8 and browsers receive corrupt images.
+const handleRequest = serverless(app, { binary: ["image/*"] });
 
 export function handler(event, context) {
   connectLambda(event);
