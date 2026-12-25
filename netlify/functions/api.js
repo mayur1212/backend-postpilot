@@ -14,7 +14,9 @@ const config = loadConfig({
   CLIENT_URL: [
     process.env.CLIENT_URL,
     "http://localhost:8081",
+    "http://localhost:3000",
     "http://127.0.0.1:8081",
+    "https://tangerine-marzipan-1187f3.netlify.app",
   ].filter(Boolean).join(","),
 });
 const db = createDatabase(databaseUrl());

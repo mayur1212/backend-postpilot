@@ -38,6 +38,8 @@ export function createApp({
   app.use(cors({
     origin: (origin, done) => done(null, Boolean(origin && config.origins.includes(origin))),
     credentials: true,
+    methods: ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-PostPilot-Client"],
   }));
   app.use(express.json({ limit: "64kb" }));
 
