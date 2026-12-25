@@ -7,6 +7,7 @@ const config = loadConfig({
   ...process.env,
   NODE_ENV: "production",
   TRUST_PROXY: "1",
+  WEB_COOKIE_SAME_SITE: "none",
   CLIENT_URL: [
     process.env.CLIENT_URL,
     "http://localhost:8081",
