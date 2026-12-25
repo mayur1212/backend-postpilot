@@ -12,12 +12,11 @@ const config = loadConfig({
   TRUST_PROXY: "1",
   WEB_COOKIE_SAME_SITE: "none",
   CLIENT_URL: [
-    process.env.CLIENT_URL,
     "http://localhost:8081",
     "http://localhost:3000",
     "http://127.0.0.1:8081",
-    "https://tangerine-marzipan-1187f3.netlify.app",
-  ].filter(Boolean).join(","),
+    "https://bespoke-mooncake-bc6be4.netlify.app",
+  ].join(","),
 });
 const db = createDatabase(databaseUrl());
 const app = createApp({ db, config, storage: createNetlifyImageStorage(config), imageJobs: createNetlifyImageJobs(config) });
