@@ -7,14 +7,13 @@ export function createNetlifyImageStorage(config) {
   const images = () => getStore({
     name: "postpilot-images",
     region: "ap-southeast-1",
-    consistency: "strong",
   });
   const key = (id, format) => `${id}.${format}`;
 
   return {
     async check() {
       try {
-        await images().getMetadata("health-check", { consistency: "strong" });
+        await images().getMetadata("health-check");
         return true;
       } catch (error) {
         const reason = error.name || "BlobStorageError";
