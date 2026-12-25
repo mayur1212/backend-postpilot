@@ -45,7 +45,9 @@ export function createApp({
   app.get("/api/health", async (_req, res) => {
     try {
       await db.query("SELECT 1 FROM posts LIMIT 0");
-      return send(res, { status: "ok", database: "ok" });
+      const storageAvailable = storage.check ? await storage.check() : true;
+      if (!storageAvailable) return res.status(503).json({ data: { status: "degraded", database: "ok", storage: "unavailable" } });
+      return send(res, { status: "ok", database: "ok", storage: "ok" });
     } catch {
       return res.status(503).json({ data: { status: "degraded", database: "unavailable" } });
     }
