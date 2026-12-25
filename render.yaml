@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: postpilot-api
+    runtime: node
+    plan: 0.5c-512mb
+    autoDeployTrigger: commit
+    buildCommand: npm ci --omit=dev
+    preDeployCommand: npm run migrate
+    startCommand: npm start
+    healthCheckPath: /api/health
+    maxShutdownDelaySeconds: 240
+    disk:
+      name: postpilot-images
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "24.22.0"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: IMAGE_STORAGE_DIR
+        value: /var/data/postpilot-images
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+
+  - type: worker
+    name: postpilot-worker
+    runtime: node
+    plan: 0.5c-512mb
+    autoDeployTrigger: commit
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run worker
+    envVars:
+      - key: NODE_VERSION
+        value: "24.22.0"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
