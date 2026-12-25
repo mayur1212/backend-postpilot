@@ -28,10 +28,10 @@ function limiter(limit, windowMs, keyGenerator) {
 
 export function createApp({
   db, config, ai = config.aiProvider === "cloudflare" ? createCloudflareAI(config) : createAI(config),
-  storage = createImageStorage(config),
+  storage = createImageStorage(config), imageJobs = null,
 }) {
   const app = express();
-  Object.assign(app.locals, { db, config, ai, storage });
+  Object.assign(app.locals, { db, config, ai, storage, imageJobs });
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy);
   app.use(helmet());

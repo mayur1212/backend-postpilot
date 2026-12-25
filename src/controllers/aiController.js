@@ -14,9 +14,10 @@ export function generateContent(regenerate = false) {
 
 export function generateImage(regenerate = false) {
   return async (req, res) => {
-    const { db, ai, storage } = req.app.locals;
+    const { db, ai, storage, imageJobs } = req.app.locals;
     const userId = req.auth.user.id;
     const business = await requireBusiness(db, userId);
+    if (imageJobs) return send(res, await imageJobs.start(userId, req.input.body, regenerate), 202);
     const bytes = await ai.image(business, req.input.body, regenerate);
     const format = imageFormat(bytes);
     const imageId = randomUUID();
@@ -35,6 +36,11 @@ export function generateImage(regenerate = false) {
     }
     return send(res, { imageId, imageUrl: mediaPath(imageId) }, 201);
   };
+}
+
+export async function getImageJob(req, res) {
+  const result = await req.app.locals.imageJobs.get(req.auth.user.id, req.input.params.id);
+  return send(res, result);
 }
 
 export async function getImage(req, res) {
