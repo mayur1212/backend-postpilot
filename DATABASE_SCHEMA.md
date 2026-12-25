@@ -7,7 +7,7 @@
 | `users` | UUID primary key, unique lowercased email, bcrypt password hash |
 | `sessions` | Session UUID used as JWT `jti`, user FK, expiration |
 | `business_profiles` | Unique `user_id`; `(id,user_id)` supports tenant-safe post references |
-| `generated_images` | UUID, user FK, local or Cloudinary storage kind, and PNG or JPEG format |
+| `generated_images` | UUID, user FK, local, Cloudinary, or Netlify Blobs storage kind, and PNG or JPEG format |
 | `posts` | Composite ownership FKs to the business and optional image, a user-scoped unique client request ID, one of four visible statuses |
 | `schedules` | Post and owner FK, UTC start and next-run instants, wall date/time, IANA zone, frequency and optional weekdays |
 | `publication_jobs` | Schedule/post FK, unique idempotency key and occurrence, retry and attempt counters, lease ID and time, outcome |

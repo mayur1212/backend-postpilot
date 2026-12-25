@@ -2,6 +2,7 @@ import serverless from "serverless-http";
 import { createApp } from "../../src/app.js";
 import { createDatabase } from "../../src/config/db.js";
 import { databaseUrl, loadConfig } from "../../src/config/env.js";
+import { createNetlifyImageStorage } from "../../src/services/netlifyImageStorage.js";
 
 const config = loadConfig({
   ...process.env,
@@ -15,6 +16,6 @@ const config = loadConfig({
   ].filter(Boolean).join(","),
 });
 const db = createDatabase(databaseUrl());
-const app = createApp({ db, config });
+const app = createApp({ db, config, storage: createNetlifyImageStorage(config) });
 
 export const handler = serverless(app);
