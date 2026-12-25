@@ -14,7 +14,7 @@ export function createNetlifyImageStorage(config) {
     async check() {
       try {
         await images().getMetadata("health-check");
-        return true;
+        return { ok: true };
       } catch (error) {
         const reason = error.name || "BlobStorageError";
         console.error("Netlify image storage check failed", reason, error.code || "");
