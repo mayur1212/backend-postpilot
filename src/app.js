@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import { rateLimit } from "express-rate-limit";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 import { authRoutes } from "./routes/authRoutes.js";
 import { userRoutes } from "./routes/userRoutes.js";
 import { businessRoutes } from "./routes/businessRoutes.js";
@@ -17,8 +17,11 @@ import { createImageStorage } from "./services/imageStorage.js";
 import { HttpError, send } from "./utils/http.js";
 
 function limiter(limit, windowMs, keyGenerator) {
+  const getKey = keyGenerator || ((req) => ipKeyGenerator(
+    req.get("x-nf-client-connection-ip") || req.ip || req.socket.remoteAddress || "unknown",
+  ));
   return rateLimit({
-    limit, windowMs, standardHeaders: "draft-8", legacyHeaders: false, keyGenerator,
+    limit, windowMs, standardHeaders: "draft-8", legacyHeaders: false, keyGenerator: getKey,
     handler: (_req, _res, next) => next(new HttpError(429, "RATE_LIMIT", "Too many requests. Try again in a moment.")),
   });
 }
