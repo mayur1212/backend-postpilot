@@ -6,6 +6,7 @@ import { databaseUrl, loadConfig } from "../../src/config/env.js";
 const config = loadConfig({
   ...process.env,
   NODE_ENV: "production",
+  TRUST_PROXY: "1",
   CLIENT_URL: [
     process.env.CLIENT_URL,
     "http://localhost:8081",
