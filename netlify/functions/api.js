@@ -3,7 +3,15 @@ import { createApp } from "../../src/app.js";
 import { createDatabase } from "../../src/config/db.js";
 import { databaseUrl, loadConfig } from "../../src/config/env.js";
 
-const config = loadConfig({ ...process.env, NODE_ENV: "production" });
+const config = loadConfig({
+  ...process.env,
+  NODE_ENV: "production",
+  CLIENT_URL: [
+    process.env.CLIENT_URL,
+    "http://localhost:8081",
+    "http://127.0.0.1:8081",
+  ].filter(Boolean).join(","),
+});
 const db = createDatabase(databaseUrl());
 const app = createApp({ db, config });
 
