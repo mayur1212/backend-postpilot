@@ -1,0 +1,15 @@
+[build]
+  command = "npm ci && npm run migrate"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  external_node_modules = ["express"]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
